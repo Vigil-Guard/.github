@@ -1,50 +1,57 @@
 # Vigil Guard
 
-**Runtime security for AI systems.** Detection and Response for prompts, outputs, and AI agents.
+**AI Detection and Response (AIDR) for LLM applications, AI agents and employee use of AI.**
 
-🌐 [vigilguard.ai](https://www.vigilguard.ai) · ✉️ contact@vigilguard.ai
+[vigilguard.ai](https://www.vigilguard.ai) · contact@vigilguard.ai
 
----
+Vigil Guard shows security teams what goes into and out of AI systems, and lets them
+enforce policy on it in real time. It runs on your own infrastructure, and prompts
+do not leave your deployment for analysis.
 
-## AI Detection and Response (AIDR)
+## Products
 
-Vigil Guard delivers a runtime security layer for the AI stack, from LLM applications to autonomous AI agents. Founded in 2026 by Tomasz Bartel, a security practitioner with 20+ years in cybersecurity (CrowdStrike, Cisco, IBM, Riverbed). We give enterprises the same visibility and control over AI and agentic systems that they already have over networks, endpoints, and identities.
+### Vigil Guard Enterprise 2.0
 
-## Why AIDR
+Checks prompts, model responses and other text sent to its API, then returns a decision:
+**ALLOW, SANITIZE or BLOCK**.
 
-AI moved into the enterprise faster than the controls built to govern it, and AI agents are widening that gap. Traditional security tools cannot see what a model is being asked, what it returns, which tools an agent calls, or how it behaves across a long-running session. Guardrails and policies are not operational security. Shadow AI spreads across browsers and SaaS, agentic systems take real actions on production data, and natural language becomes instruction, data, and attack vector at the same time.
+- **Prompt injection and jailbreak detection:** heuristics, semantic search and
+  transformer classifiers score each input independently
+- **PII detection and redaction:** Polish, English, German and Spanish, with checksum
+  validation of national identifiers
+- **Content moderation and scope drift detection:** optional, enabled per policy
+- **Browser extension for Chrome and Edge:** applies policy to prompts in ChatGPT, Claude,
+  Gemini, Microsoft Copilot and other AI services
+- **Shadow AI reporting:** which public AI services are used, and what was blocked or masked
+- **Self-learning FP/FN feedback loop:** learns from the false positives and false negatives
+  your team reports, and adapts detection to your environment over time
+- **Policy per API key, custom rules and SIEM export**
 
-## What We Do
+### Agent Action Guard (in development)
 
-Vigil Guard treats natural language, and every agent interaction (prompts, tool calls, outputs, multi-turn drift), as a new control plane. The platform detects prompt injection, jailbreaks, data exfiltration, token smuggling, Unicode exploits, and scope drift across agent sessions, and enforces **ALLOW / SANITIZE / BLOCK** controls on models and agents in real time.
+A module for Vigil Guard Enterprise that controls what AI agents do, not only what they
+read and write. It is designed to authorize each tool call before it runs, detect risky
+agent behavior and keep an auditable record of every decision.
 
-### Capabilities
+## Deployment
 
-- **Scope drift detection** for agentic systems
-- **PII protection** with automatic language detection
-- **Content moderation**
-- **Custom rule authoring** for organization-specific policies
-- **Self-learning FP/FN feedback loop** that tunes detection to your environment over time
+Self-hosted on a single Linux server with an NVIDIA GPU, running on Kubernetes (k3s).
+Release manifests are signed with Cosign, and images are pinned by digest.
 
-### Detection Benchmarks (Pangea Prompt Lab)
+## Integrations and open source
 
-| Metric | Score |
-|--------|-------|
-| Accuracy | 99% |
-| Precision | 97.08% |
-| F1 | 96.73% |
+| Project | Description |
+|---|---|
+| [vge-python-sdk](https://github.com/Vigil-Guard/vge-python-sdk) | Python SDK |
+| [vge-n8n-nodes](https://github.com/Vigil-Guard/vge-n8n-nodes) | Community node for n8n workflows |
+| [vigil-redteam](https://github.com/Vigil-Guard/vigil-redteam) | Open adversarial benchmark for prompt injection detection |
 
-### Deployment
+A guardrail integration for the LiteLLM gateway is also available.
 
-100% on-prem, Docker-based, air-gapped, cosign-verified, with zero external dependencies. Integrates with existing SIEM, Python SDK, n8n, and LiteLLM.
+## About
 
-> Think EDR, but for prompts, outputs, and agents.
+Vigil Guard was founded in 2026 by Tomasz Bartel and has been part of the
+[Xopero Software](https://xopero.com/) group since October 2026.
 
----
-
-## Contact
-
-- **Website:** [vigilguard.ai](https://www.vigilguard.ai)
-- **General inquiries:** contact@vigilguard.ai
-
-For product details, pricing, deployment options, and trial access, visit [vigilguard.ai](https://www.vigilguard.ai).
+For a demo, pricing or trial access, visit [vigilguard.ai](https://www.vigilguard.ai)
+or write to contact@vigilguard.ai.
